@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Cyberpunk</title>
+    <link rel="stylesheet" href="calculadora.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="cyberpunk-container">
+        <div class="scanline"></div>
+        <div class="noise-overlay"></div>
+        
+        <header class="cyberpunk-header">
+            <h1><i class="fas fa-calculator"></i> CALCULADORA CYBERPUNK</h1>
+            <div class="glitch-effect" data-text="EDGERUNNERS v1.0">EDGERUNNERS v1.0</div>
+        </header>
+        
+        <main class="calculator-container">
+            <div class="monitor-frame">
+                <div class="monitor-screen">
+                    <div class="screen-header">
+                        <div class="screen-title">
+                            <span class="pulse-dot"></span>
+                            <span class="screen-text">DATA INPUT TERMINAL</span>
+                        </div>
+                        <div class="screen-status">
+                            <span class="status-indicator active"></span>
+                            <span class="status-text">ONLINE</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-section">
+                        <h2><i class="fas fa-terminal"></i> INGRESA LOS NÚMEROS DE TU OPERACIÓN</h2>
+                        
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <input type="number" id="calculo" placeholder="DIGITE UN NÚMERO" step="any">
+                                <div class="input-holo-effect"></div>
+                            </div>
+                            
+                            <div class="input-wrapper">
+                                <input type="number" id="numero2" placeholder="DIGITE UN NÚMERO" step="any">
+                                <div class="input-holo-effect"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="operation-section">
+                        <h2><i class="fas fa-microchip"></i> HAZ CLIC EN EL BOTÓN DE TU OPERACIÓN</h2>
+                        <div class="operation-buttons">
+                            <button class="cyber-btn operation" onclick="sumar()">
+                                <i class="fas fa-plus"></i> SUMAR
+                            </button>
+                            <button class="cyber-btn operation" onclick="restar()">
+                                <i class="fas fa-minus"></i> RESTAR
+                            </button>
+                            <button class="cyber-btn operation" onclick="multiplicar()">
+                                <i class="fas fa-times"></i> MULTIPLICAR
+                            </button>
+                            <button class="cyber-btn operation" onclick="division()">
+                                <i class="fas fa-divide"></i> DIVIDIR
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="result-section">
+                        <div class="result-display">
+                            <div id="resultado" class="result-output">
+                                <span class="result-placeholder">RESULTADO:</span>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="limpiar" class="cyber-btn secondary" onclick="limpiar()">
+                                <i class="fas fa-eraser"></i> LIMPIAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="monitor-frame-decoration">
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+                </div>
+            </div>
+            
+            <div class="cyberpunk-footer">
+                <div class="footer-text">
+                    <p><i class="fas fa-exclamation-triangle"></i> ADVERTENCIA: DIVISIÓN POR CERO CAUSARÁ ERROR DEL SISTEMA</p>
+                    <p class="neon-text">PROTEGIDO POR NETRUNNER SECURITY</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="calculadora.js"></script>
+</body>
+</html>

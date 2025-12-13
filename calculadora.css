@@ -1,0 +1,682 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #0a0a12;
+    color: #00f3ff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+
+.cyberpunk-container {
+    position: relative;
+    min-height: 100vh;
+    padding: 20px;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(0, 195, 255, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 40%);
+}
+
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    z-index: 999;
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+}
+
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.cyberpunk-header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.cyberpunk-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    color: #00f3ff;
+    text-shadow: 
+        0 0 10px #00f3ff,
+        0 0 20px #00f3ff;
+    animation: glitch-text 3s infinite;
+}
+
+.glitch-effect {
+    position: relative;
+    display: inline-block;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+    padding: 5px 15px;
+    background-color: rgba(0, 20, 30, 0.8);
+    border: 1px solid #00f3ff;
+}
+
+.glitch-effect::before,
+.glitch-effect::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 5px 15px;
+}
+
+.glitch-effect::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-effect::after {
+    left: -2px;
+    text-shadow: -2px 0 #00f3ff;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+
+.calculator-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+
+.monitor-frame {
+    background-color: rgba(5, 10, 20, 0.9);
+    border: 2px solid #00f3ff;
+    border-radius: 5px;
+    padding: 25px;
+    position: relative;
+    box-shadow: 
+        0 0 20px rgba(0, 243, 255, 0.5),
+        inset 0 0 20px rgba(0, 243, 255, 0.2);
+    margin-bottom: 30px;
+}
+
+.monitor-frame-decoration .corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ff00ff;
+}
+
+.corner.top-left {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner.top-right {
+    top: -2px;
+    right: -2px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner.bottom-left {
+    bottom: -2px;
+    left: -2px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner.bottom-right {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+}
+
+
+.monitor-screen {
+    background-color: rgba(0, 10, 20, 0.9);
+    border: 1px solid #0066cc;
+    padding: 25px;
+    box-shadow: inset 0 0 30px rgba(0, 102, 204, 0.3);
+}
+
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+.screen-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pulse-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #00ff00;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.screen-text {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #00f3ff;
+    letter-spacing: 1px;
+}
+
+.screen-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #ff0000;
+}
+
+.status-indicator.active {
+    background-color: #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.status-text {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: #00ff00;
+    font-size: 0.9rem;
+}
+
+
+.input-section {
+    margin-bottom: 30px;
+}
+
+.input-section h2 {
+    margin-bottom: 20px;
+    color: #ff00ff;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    font-size: 1.3rem;
+}
+
+.input-section h2 i {
+    margin-right: 10px;
+    color: #00f3ff;
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .input-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 15px;
+    background-color: rgba(0, 20, 40, 0.8);
+    border: 1px solid #00a2ff;
+    color: #00f3ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-wrapper input:focus {
+    border-color: #ff00ff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+}
+
+.input-holo-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(0, 243, 255, 0.1) 50%, 
+        transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.input-wrapper input:focus + .input-holo-effect {
+    opacity: 1;
+    animation: holo-sweep 1.5s infinite;
+}
+
+
+.operation-section {
+    margin-bottom: 30px;
+}
+
+.operation-section h2 {
+    margin-bottom: 20px;
+    color: #00f3ff;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    font-size: 1.3rem;
+}
+
+.operation-section h2 i {
+    margin-right: 10px;
+    color: #ff00ff;
+}
+
+.operation-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .operation-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .operation-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cyber-btn {
+    padding: 15px 20px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.cyber-btn i {
+    margin-right: 10px;
+}
+
+.cyber-btn.operation {
+    background-color: rgba(0, 20, 40, 0.9);
+    color: #00f3ff;
+    border: 1px solid #00a2ff;
+    box-shadow: 0 0 10px rgba(0, 162, 255, 0.3);
+}
+
+.cyber-btn.operation:hover {
+    background-color: rgba(0, 50, 100, 0.9);
+    color: #ffffff;
+    border-color: #ff00ff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.7);
+    transform: translateY(-3px);
+}
+
+.cyber-btn.operation:active {
+    transform: translateY(0);
+}
+
+.cyber-btn.secondary {
+    background-color: rgba(20, 0, 40, 0.9);
+    color: #ff00ff;
+    border: 1px solid #cc00ff;
+    box-shadow: 0 0 10px rgba(204, 0, 255, 0.3);
+}
+
+.cyber-btn.secondary:hover {
+    background-color: rgba(40, 0, 80, 0.9);
+    color: #ffffff;
+    border-color: #00f3ff;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.7);
+    transform: translateY(-3px);
+}
+
+.result-section {
+    margin-top: 20px;
+}
+
+.result-display {
+    background-color: rgba(0, 15, 30, 0.9);
+    border: 1px solid #0066cc;
+    padding: 25px;
+    box-shadow: inset 0 0 20px rgba(0, 102, 204, 0.2);
+    margin-bottom: 20px;
+}
+
+.result-output {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 10, 20, 0.9);
+    border: 1px dashed #00a2ff;
+    padding: 20px;
+}
+
+.result-placeholder {
+    color: rgba(0, 243, 255, 0.5);
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+#resultado {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00;
+    text-align: center;
+    word-break: break-all;
+}
+
+#resultado.error {
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000;
+    font-size: 1.8rem;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.cyberpunk-footer {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid rgba(0, 243, 255, 0.3);
+    margin-top: 20px;
+}
+
+.footer-text p {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.footer-text p:first-child {
+    color: #ff9900;
+    font-weight: 600;
+}
+
+.footer-text p:first-child i {
+    margin-right: 8px;
+    color: #ff3300;
+}
+
+.neon-text {
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+    font-weight: 700;
+}
+
+@keyframes scanline {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes glitch-text {
+    0%, 100% {
+        text-shadow: 
+            0 0 10px #00f3ff,
+            0 0 20px #00f3ff;
+        transform: translateX(0);
+    }
+    95% {
+        text-shadow: 
+            0 0 10px #00f3ff,
+            0 0 20px #00f3ff,
+            2px 0 0 #ff00ff,
+            -2px 0 0 #00ff00;
+        transform: translateX(2px);
+    }
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(31px, 9999px, 94px, 0);
+        transform: skew(0.4deg);
+    }
+    5% {
+        clip: rect(112px, 9999px, 76px, 0);
+        transform: skew(0.24deg);
+    }
+    10% {
+        clip: rect(85px, 9999px, 77px, 0);
+        transform: skew(0.86deg);
+    }
+    15% {
+        clip: rect(91px, 9999px, 98px, 0);
+        transform: skew(0.38deg);
+    }
+    20% {
+        clip: rect(16px, 9999px, 30px, 0);
+        transform: skew(0.8deg);
+    }
+    25% {
+        clip: rect(90px, 9999px, 58px, 0);
+        transform: skew(0.78deg);
+    }
+    30% {
+        clip: rect(88px, 9999px, 78px, 0);
+        transform: skew(0.22deg);
+    }
+    35% {
+        clip: rect(48px, 9999px, 85px, 0);
+        transform: skew(0.52deg);
+    }
+    40% {
+        clip: rect(18px, 9999px, 39px, 0);
+        transform: skew(0.66deg);
+    }
+    45% {
+        clip: rect(20px, 9999px, 45px, 0);
+        transform: skew(0.94deg);
+    }
+    50% {
+        clip: rect(25px, 9999px, 50px, 0);
+        transform: skew(0.84deg);
+    }
+    55% {
+        clip: rect(3px, 9999px, 24px, 0);
+        transform: skew(0.74deg);
+    }
+    60% {
+        clip: rect(78px, 9999px, 95px, 0);
+        transform: skew(0.72deg);
+    }
+    65% {
+        clip: rect(51px, 9999px, 62px, 0);
+        transform: skew(0.12deg);
+    }
+    70% {
+        clip: rect(28px, 9999px, 32px, 0);
+        transform: skew(0.52deg);
+    }
+    75% {
+        clip: rect(46px, 9999px, 57px, 0);
+        transform: skew(0.92deg);
+    }
+    80% {
+        clip: rect(33px, 9999px, 81px, 0);
+        transform: skew(0.32deg);
+    }
+    85% {
+        clip: rect(19px, 9999px, 55px, 0);
+        transform: skew(0.62deg);
+    }
+    90% {
+        clip: rect(29px, 9999px, 89px, 0);
+        transform: skew(0.42deg);
+    }
+    95% {
+        clip: rect(10px, 9999px, 68px, 0);
+        transform: skew(0.82deg);
+    }
+}
+
+@keyframes glitch-anim2 {
+    0% {
+        clip: rect(65px, 9999px, 119px, 0);
+        transform: skew(0.96deg);
+    }
+    5% {
+        clip: rect(52px, 9999px, 74px, 0);
+        transform: skew(0.24deg);
+    }
+    10% {
+        clip: rect(78px, 9999px, 115px, 0);
+        transform: skew(0.16deg);
+    }
+    15% {
+        clip: rect(28px, 9999px, 99px, 0);
+        transform: skew(0.88deg);
+    }
+    20% {
+        clip: rect(8px, 9999px, 5px, 0);
+        transform: skew(0.2deg);
+    }
+    25% {
+        clip: rect(16px, 9999px, 52px, 0);
+        transform: skew(0.98deg);
+    }
+    30% {
+        clip: rect(40px, 9999px, 110px, 0);
+        transform: skew(0.52deg);
+    }
+    35% {
+        clip: rect(68px, 9999px, 71px, 0);
+        transform: skew(0.92deg);
+    }
+    40% {
+        clip: rect(95px, 9999px, 53px, 0);
+        transform: skew(0.46deg);
+    }
+    45% {
+        clip: rect(46px, 9999px, 89px, 0);
+        transform: skew(0.76deg);
+    }
+    50% {
+        clip: rect(51px, 9999px, 85px, 0);
+        transform: skew(0.46deg);
+    }
+    55% {
+        clip: rect(27px, 9999px, 89px, 0);
+        transform: skew(0.76deg);
+    }
+    60% {
+        clip: rect(100px, 9999px, 102px, 0);
+        transform: skew(0.96deg);
+    }
+    65% {
+        clip: rect(26px, 9999px, 33px, 0);
+        transform: skew(0.56deg);
+    }
+    70% {
+        clip: rect(66px, 9999px, 49px, 0);
+        transform: skew(0.36deg);
+    }
+    75% {
+        clip: rect(118px, 9999px, 108px, 0);
+        transform: skew(0.66deg);
+    }
+    80% {
+        clip: rect(110px, 9999px, 12px, 0);
+        transform: skew(0.26deg);
+    }
+    85% {
+        clip: rect(41px, 9999px, 33px, 0);
+        transform: skew(0.86deg);
+    }
+    90% {
+        clip: rect(117px, 9999px, 50px, 0);
+        transform: skew(0.16deg);
+    }
+    95% {
+        clip: rect(49px, 9999px, 78px, 0);
+        transform: skew(0.96deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes holo-sweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
